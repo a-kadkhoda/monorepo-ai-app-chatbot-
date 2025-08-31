@@ -1,0 +1,36 @@
+import type { Request, Response } from 'express';
+import { chatService } from '../services/chat.service';
+import z from 'zod';
+
+const chatSchema = z.object({
+   prompt: z
+      .string()
+      .trim()
+      .min(1, 'prompt is required.')
+      .max(1000, 'prompt is too long (max 1000 characters)'),
+   conversationID: z.uuid(),
+});
+
+export const chatController = {
+   async sendMeesage(req: Request, res: Response) {
+      const parseResult = chatSchema.safeParse(req.body);
+      if (!parseResult.success) {
+         res.status(400).json(z.treeifyError(parseResult.error));
+         return;
+      }
+
+      try {
+         const { prompt, conversationID } = req.body;
+
+         const response = await chatService.sendMessage(prompt, conversationID);
+
+         res.json({
+            message: response.message,
+         });
+      } catch (error) {
+         res.status(500).json({
+            error: 'Failed to generate a response.',
+         });
+      }
+   },
+};
