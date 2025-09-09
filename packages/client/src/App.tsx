@@ -1,10 +1,9 @@
-import { Button } from './components/ui/button';
+import ChatBot from './components/chat/ChatBot';
 
 function App() {
    return (
-      <div className="p-4">
-         <div className="font-bold">ali</div>
-         <Button>Click me</Button>
+      <div className="p-4 h-screen w-full">
+         <ChatBot />
       </div>
    );
 }

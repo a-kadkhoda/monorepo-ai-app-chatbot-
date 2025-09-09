@@ -1,10 +1,10 @@
 const conversations = new Map<string, string>();
 
 export const conversationRepository = {
-   getLastResponseID(conversationID: string) {
-      return conversations.get(conversationID);
+   getLastResponseId(conversationId: string) {
+      return conversations.get(conversationId);
    },
-   setLastResponseID(conversationID: string, responseID: string) {
-      return conversations.set(conversationID, responseID);
+   setLastResponseId(conversationId: string, responseID: string) {
+      return conversations.set(conversationId, responseID);
    },
 };

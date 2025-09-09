@@ -8,7 +8,7 @@ const chatSchema = z.object({
       .trim()
       .min(1, 'prompt is required.')
       .max(1000, 'prompt is too long (max 1000 characters)'),
-   conversationID: z.uuid(),
+   conversationId: z.uuid(),
 });
 
 export const chatController = {
@@ -20,9 +20,9 @@ export const chatController = {
       }
 
       try {
-         const { prompt, conversationID } = req.body;
+         const { prompt, conversationId } = req.body;
 
-         const response = await chatService.sendMessage(prompt, conversationID);
+         const response = await chatService.sendMessage(prompt, conversationId);
 
          res.json({
             message: response.message,
